@@ -11,7 +11,7 @@ of logs. Each change is marked in the code with a `Hardened fork:` comment, so
 
 | Upstream behavior                                                                                                                   | Fork                                                                                  |
 | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `AnalyticsService` batched events to `ingest.t3.codes` (then PostHog) every 10 s, on by default                                     | No-op: nothing is buffered or sent (`apps/server/src/telemetry/AnalyticsService.ts`)  |
+| `AnalyticsService` batched events to `ingest.t3.codes` every 10 s, on by default                                                    | No-op: nothing is buffered or sent (`apps/server/src/telemetry/AnalyticsService.ts`)  |
 | `Identify.ts` sent unsalted SHA-256 hashes of a random install id and the T3 Connect account, so installs could be linked to people | Removed: no ids are read or reported (`apps/server/src/telemetry/Identify.ts`)        |
 | Clients sent hashed Connect account and device ids on every WebSocket connect                                                       | Never sent (`packages/client-runtime/src/authorization/remote.ts`)                    |
 | Relay tracing to Axiom (server, web, desktop)                                                                                       | Off (`resolveRelayClientTracingConfig` and `resolveRelayTracingConfig` return `null`) |
