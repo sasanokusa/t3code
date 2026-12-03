@@ -11,6 +11,7 @@ import * as Schema from "effect/Schema";
 import * as Semaphore from "effect/Semaphore";
 
 import * as HostProcess from "@t3tools/shared/HostProcess";
+import { routineSpan } from "@t3tools/shared/observability";
 import * as ServerConfig from "../config.ts";
 import * as SecretsEncryption from "./SecretsEncryption.ts";
 
@@ -245,7 +246,7 @@ export const make = Effect.gen(function* () {
           Effect.flatMap((stored) => unsealStored(name, stored)),
         ),
       ),
-      Effect.withSpan("ServerSecretStore.get"),
+      Effect.withSpan("ServerSecretStore.get", { attributes: routineSpan }),
     );
 
   const set: ServerSecretStore["Service"]["set"] = (name, value) =>
