@@ -11986,6 +11986,7 @@
     "% error)"
   ],
   "ac6e291d0364e865": ["Could not check releases (", ["status"], "). Try again."],
+  "5af3a0a90efdf31c": "Update checks are not available in this fork.",
   "fd5639b545281ae6": "Could not check for updates.",
   "caa740edef55246a": "Checking for updates timed out. Try again.",
   "843add799b088347": "font size",
