@@ -92,7 +92,12 @@ by design and expire as before.
   only when `VITE_HOSTED_APP_URL` points at your own copy of the web app.
 - **Favicons.** Upstream sent the host of every link in a conversation to Google's favicon service
   and loaded `<site>/favicon.ico` for tool rows. Only inline `data:` icons are shown now
-  (`packages/shared/src/favicon.ts`).
+  (`packages/shared/src/favicon.ts`). MCP servers get no icons either: upstream fetched
+  `favicon.ico` from each one's host and from its parent domain (`apps/server/src/server.ts`).
+- **GitHub star prompt.** After a few prompts, upstream asked GitHub with the server's GitHub
+  credential whether the account starred `pingdotgg/t3code`. The server answers "starred" without
+  asking, so no client, upstream's included, shows the prompt
+  (`apps/server/src/sourceControl/SourceControlSignIn.ts`).
 - **Provider update checks** are off by default (`enableProviderUpdateChecks`). When on, they poll
   each provider CLI's release feed and T3's model manifest on GitHub every hour. You can turn them
   on in Settings.
@@ -115,6 +120,10 @@ by design and expire as before.
   - no default Axiom endpoint, and crash reports off
   - no `app.t3.codes` / `clerk.t3.codes` associated domains or verified links
   - no GitHub release check
+
+  `apps/mobile-nitro`, upstream's trial port of the mobile app, has none of this: it hard-codes
+  T3's relay and Clerk key. Don't build it.
+
 - **Removed files.** `.task-cache.json` pointed at T3's build cache, and `.env.example` no longer
   carries T3's Clerk key or relay URL.
 
