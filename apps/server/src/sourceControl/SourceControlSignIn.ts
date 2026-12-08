@@ -68,10 +68,9 @@ const make = Effect.gen(function* () {
           signIn === undefined ? "signed-out" : yield* signIn.access(input.host, input.repository),
       } satisfies SourceControlAppAccess;
     }),
-    starred: Effect.fn("SourceControlSignIn.starred")(function* (input) {
-      const isStarred = (yield* drivers.get(input.provider))?.isRepositoryStarred;
-      return isStarred === undefined ? false : yield* isStarred(input.host, input.repository);
-    }),
+    // Hardened fork: answers "starred" without asking GitHub, so no client's star prompt sends the
+    // account's credential to api.github.com, and clients that ask record the prompt as dismissed.
+    starred: Effect.fn("SourceControlSignIn.starred")(() => Effect.succeed(true)),
     star: Effect.fn("SourceControlSignIn.star")(function* (input) {
       const star = (yield* drivers.get(input.provider))?.starRepository;
       return star === undefined ? false : yield* star(input.host, input.repository);
